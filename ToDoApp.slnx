@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Элементы решения/">
+    <File Path=".gitignore" />
+  </Folder>
   <Project Path="ToDo/ToDo.csproj">
     <Deploy Solution="Debug|*" />
   </Project>
