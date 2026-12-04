@@ -27,7 +27,7 @@ jobs:
         run: dotnet restore ToDoApp.slnx
 
       - name: Сборка проекта
-        run: dotnet build ToDoApp/ToDoApp.csproj -f net10.0-windows10.0.19041.0 -c Release
+        run: dotnet build ToDo/ToDo.csproj -f net10.0-windows10.0.19041.0 -c Release
 
       - name: Запуск юнит-тестов БД
-        run: dotnet test ToDoApp_Tests/ToDoApp_Tests.csproj -c Release
+        run: dotnet test ToDo_Tests/ToDo_Tests.csproj -c Release
