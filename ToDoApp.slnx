@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ToDo/ToDo.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="ToDo_Core/ToDo_Core.csproj" />
+  <Project Path="ToDo_Tests/ToDo_Tests.csproj" />
+</Solution>

@@ -1,0 +1,8 @@
+.vs/
+bin/
+obj/
+userprefs
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
