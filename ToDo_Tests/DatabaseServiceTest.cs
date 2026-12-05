@@ -19,7 +19,7 @@ namespace ToDo_Tests
         }
 
         [TestMethod]
-        public void ДобавитьЗадачуСохраняющуюКорректные_Свойства()
+        public void AddTask_ДобавляетЗадачу()
         {
             var db = new DatabaseService("Data Source=:memory:");
 
@@ -30,7 +30,7 @@ namespace ToDo_Tests
         }
 
         [TestMethod]
-        public void AddTask_SavesCorrectProperties()
+        public void AddTask_СохраняетКорректныеСвойства()
         {
             var db = new DatabaseService("Data Source=:memory:");
             string expectedTitle = "Сдать лабораторную работу";
@@ -46,7 +46,7 @@ namespace ToDo_Tests
         }
 
         [TestMethod]
-        public void DeleteTask_RemovesTaskFromDatabase()
+        public void DeleteTask_УдаляетЗадачуИзБазыДанных()
         {
             var db = new DatabaseService("Data Source=:memory:");
             db.AddTask("Задача на удаление", 3);
@@ -60,7 +60,7 @@ namespace ToDo_Tests
         }
 
         [TestMethod]
-        public void ОбновитьСтатусВыполненияЗадачи_Task_Saves()
+        public void UpdateTask_ОбновляетСтатусВыполненияЗадачи()
         {
             var db = new DatabaseService("Data Source=:memory:");
             db.AddTask("Выполнить задачу", 1);
@@ -74,7 +74,7 @@ namespace ToDo_Tests
         }
 
         [TestMethod]
-        public void ОбновлениеЗадачи_СохранениеНовогоНазванияИКатегории()
+        public void UpdateTask_СохранениеНовогоНазванияИКатегории()
         {
             var db = new DatabaseService("Data Source=:memory:");
             db.AddTask("Старый заголовок", 1);
