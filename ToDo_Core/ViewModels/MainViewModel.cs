@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿// ViewModels/MainViewModel.cs
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using ToDo_Core.Models;
 using ToDo_Core.Services;
+using ToDo_Core.ViewModels;
 
 namespace ToDo_Core.ViewModels
 {
@@ -16,6 +18,10 @@ namespace ToDo_Core.ViewModels
         public List<Category> CategoryList { get; } = Categories.All;
 
         public ICommand AddTaskCommand { get; }
+        public ICommand SelectCategoryCommand { get; }
+
+        public ICommand SelectProductsCommand { get; }
+        public ICommand SelectHomeCommand { get; }
 
         public string NewTaskTitle
         {
@@ -35,6 +41,9 @@ namespace ToDo_Core.ViewModels
             _selectedCategory = CategoryList[0];
 
             AddTaskCommand = new Command(AddTask);
+            SelectProductsCommand = new Command(() => SelectedCategory = CategoryList[0]);
+            SelectHomeCommand = new Command(() => SelectedCategory = CategoryList[1]);
+
             ReloadTasks();
         }
 

@@ -1,6 +1,8 @@
-﻿using System.Windows.Input;
+﻿using System.Collections.Generic;
+using System.Windows.Input;
 using ToDo_Core.Models;
 using ToDo_Core.Services;
+using ToDo_Core.ViewModels;
 
 namespace ToDo_Core.ViewModels
 {
@@ -9,15 +11,25 @@ namespace ToDo_Core.ViewModels
         private readonly TaskItem _task;
         private readonly DatabaseService _db;
         private readonly MainViewModel _main;
+        private string _newSubtaskTitle = "";
 
         public ICommand DeleteTaskCommand { get; }
+        public ICommand AddSubtaskCommand { get; }
+        public List<SubtaskViewModel> Subtasks { get; } = new();
 
         public TaskItemViewModel(TaskItem task, DatabaseService db, MainViewModel main)
         {
             _task = task;
             _db = db;
             _main = main;
+
             DeleteTaskCommand = new Command(DeleteTask);
+            AddSubtaskCommand = new Command(AddSubtask);
+
+            foreach (var sub in task.Subtasks)
+            {
+                Subtasks.Add(new SubtaskViewModel(sub, db, main));
+            }
         }
 
         public int Id => _task.Id;
@@ -54,10 +66,26 @@ namespace ToDo_Core.ViewModels
             }
         }
 
+        public string NewSubtaskTitle
+        {
+            get => _newSubtaskTitle;
+            set { _newSubtaskTitle = value; OnPropertyChanged(); }
+        }
+
         private void DeleteTask()
         {
             _db.DeleteTask(_task.Id);
             _main.ReloadTasks();
+        }
+
+        private void AddSubtask()
+        {
+            if (!string.IsNullOrWhiteSpace(NewSubtaskTitle))
+            {
+                _db.AddSubtask(_task.Id, NewSubtaskTitle);
+                NewSubtaskTitle = "";
+                _main.ReloadTasks();
+            }
         }
     }
 }
