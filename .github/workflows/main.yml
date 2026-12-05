@@ -41,8 +41,8 @@ jobs:
       - name: Установить MAUI workload
         run: dotnet workload install maui
 
-      - name: Восстановить пакеты
-        run: dotnet restore ToDo/ToDo.csproj -r win-x64
+      - name: Восстановить пакеты Windows
+        run: dotnet restore ToDo/ToDo.csproj -p:TargetFramework=net10.0-windows10.0.19041.0 -r win-x64
 
       - name: Собрать проект
         run: dotnet build ToDo/ToDo.csproj -f net10.0-windows10.0.19041.0 -c Release -r win-x64 --no-restore
